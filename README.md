@@ -1,125 +1,94 @@
-<div align="center">   
-  <p id="title">
-   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&width=435&lines=Ol%C3%A1%2C+eu+sou+Jorge+Henrique+Vieira."/>
-  </p>
-  <p id="subtitle">
-    𝗤𝗔 | 𝗔𝗻𝗮𝗹𝗶𝘀𝘁𝗮 𝗱𝗲 𝗤𝘂𝗮𝗹𝗶𝗱𝗮𝗱𝗲 𝗱𝗲 𝗦𝗼𝗳𝘁𝘄𝗮𝗿𝗲 | 𝗧𝗲𝘀𝘁𝗲𝘀 𝗠𝗮𝗻𝘂𝗮𝗶𝘀 𝗲 𝗔𝘂𝘁𝗼𝗺𝗮𝘁𝗶𝘇𝗮𝗱𝗼𝘀
-  </p>    
-  <br>
-</div>
+# Calculadora Web (Cópia da Calculadora Básica do Windows)
 
+Esta é uma implementação web responsiva da calculadora básica do Windows, construída com React, TypeScript e Vite. O projeto inclui suporte completo a teclado, operações sequenciais (soma, subtração, multiplicação e divisão), tratamento de divisão por zero e botões C/CE.
 
-## 📋Sobre mim
-  Sou um Analista de Testes e Qualidade de Software apaixonado por garantir a entrega de produtos com máxima excelência. Possuo experiência em testes manuais e automatizados, atuando com metodologias ágeis e ferramentas de ponta para assegurar a qualidade de sistemas robustos e eficientes.
+## Stack
+- **Framework:** React 18 com TypeScript
+- **Build:** Vite 5
+- **Testes:** Vitest + Testing Library (React Testing Library + Jest DOM)
+- **Empacotamento/Dev server:** Vite
 
-🔹 Diferenciais:
+## Pré-requisitos
+- Node.js 18+ (recomendado)
+- npm (ou pnpm/yarn, ajustando os comandos conforme a ferramenta escolhida)
 
-✔️ Experiência com Cypress, Ruby, Selenium e automação de testes
+## Como criar o projeto do zero
+Caso queira recriar este projeto manualmente:
 
-✔️ Conhecimento em bancos de dados (MySQL Server) e ferramentas DevOps (Azure DevOps, Jenkins)
+```bash
+# dentro do diretório de trabalho
+mkdir calculator-web && cd calculator-web
+# criar package.json e instalar dependências
+npm install
+```
+(Observação: em ambientes offline restritos, a instalação pode exigir um espelho do npm.)
 
-✔️ Atuação em metodologias ágeis (Scrum, Kanban) e testes exploratórios, regressivos e funcionais
+## Como rodar localmente
 
-✔️ Forte capacidade analítica para identificação e resolução de bugs críticos
+```bash
+cd calculator-web
+npm install   # necessário apenas na primeira vez
+npm run dev
+```
+Abra o navegador em [http://localhost:5173](http://localhost:5173).
 
-📌 Atualmente, faço parte do time da G4F, onde sou responsável por testar e avaliar a qualidade do Sistema Siga Saúde, garantindo conformidade com os requisitos de negócio e técnicos.
+Scripts principais definidos em `package.json`:
+- `npm run dev` – servidor de desenvolvimento Vite
+- `npm run build` – checagem TypeScript + build de produção
+- `npm run preview` – pré-visualização do build
+- `npm run test` – suíte de testes com Vitest
 
-🚀 Estou sempre em busca de inovação e aprendizado contínuo para aprimorar processos de qualidade e contribuir com times de desenvolvimento de alto desempenho.
+## Testes
 
+```bash
+npm run test
+```
+Os testes cobrem operações básicas, encadeadas, divisão por zero e botões C/CE. A suíte usa ambiente JSDOM e Jest DOM para asserções de acessibilidade.
 
-## 🌎 Encontre-me na Web
-- 📚 [Curriculum](curriculo.md)
-- 🐞 [Portfólio QA](https://github.com/Rique429/Curriculo)
-- 💼 [LinkedIn](linkedin.com/in/jorge-henrique-vieira-da-silva-796510123)
-- ✉️ [Email](mailto:jorgehv.silva@outlook.com)
+## Build de homologação/produção
 
+```bash
+npm run build
+npm run preview   # opcional para servir o build localmente
+```
+O build otimizado fica em `calculator-web/dist`.
 
-## 💻 Experiência
-  Minha jornada como QA já soma em 05 anos, onde trabalhei:
-  - WATI Consultoria (Cliente: Orizon) – Analista de Testes Pleno, onde fui o responsável pelo processo de qualidade em projetos de software focados no contexto da saúde (𝟬3 𝗮𝗻𝗼 𝗲 06 𝗺𝗲𝘀𝗲𝘀).
-  - G4F – Analista de Testes / QA, onde sou o responsável pelo porcesso de qualidade em projetos de software focados em contextos variados tais como, saúde, sistema SUS. (06 𝗺𝗲𝘀𝗲𝘀).
+## Deploy sugerido (exemplo: Vercel)
+1. Crie uma conta em [Vercel](https://vercel.com/) e instale a CLI (`npm i -g vercel`) se preferir usar linha de comando.
+2. Conecte seu repositório Git ao Vercel.
+3. Configure:
+   - **Framework Preset:** Vite
+   - **Comando de build:** `npm run build`
+   - **Diretório de saída:** `dist`
+4. Publique; a Vercel gera uma URL pública. Novos commits no branch configurado disparam deploy automático.
+5. Para rollback, use o painel de Deployments e promova uma versão anterior.
 
- 
-## 🎓 𝗙𝗼𝗿𝗺𝗮çã𝗼
-  - Tecnologia em Análise e Desenvolvimento de Sistemas – FMU (2023 – 2024)
+## Funcionalidades implementadas
+- Layout inspirado na calculadora básica do Windows.
+- Botões numéricos, operadores (+, -, ×, ÷), `=`, `C`, `CE`, vírgula/decimal e troca de sinal (±).
+- Comportamento sequencial (avalia a operação ao escolher o próximo operador, em vez de respeitar precedência matemática completa).
+- Suporte a teclado (números, `+`, `-`, `*`, `/`, `Enter`, `Esc`, `Backspace/Delete`, `,` ou `.`).
+- Tratamento de divisão por zero com mensagem de erro.
+- Limite de 12 dígitos com fallback para notação científica em resultados longos.
+- Estilos responsivos para desktop e mobile.
 
-## 📝 𝗖𝗲𝗿𝘁𝗶𝗳𝗶𝗰𝗮çã𝗼
-  - Em preparação para a CTFL.
+## Possíveis melhorias futuras
+- Modo científico (trigonometria, potência, raiz quadrada, memória).
+- Histórico de operações.
+- Tema escuro/alternância automática conforme o sistema.
+- Animações de clique e sons opcionais.
+- Internacionalização e formatação localizada de números.
 
-## 👨‍💻Conhecimentos
+## Estrutura de pastas
+- `calculator-web/src/App.tsx` – componente principal da calculadora.
+- `calculator-web/src/styles.css` – estilos globais e do layout da calculadora.
+- `calculator-web/src/App.test.tsx` – testes automatizados.
+- `calculator-web/src/main.tsx` – ponto de entrada React/Vite.
+- `calculator-web/vite.config.ts` – configuração do Vite e Vitest.
 
-<details>
-  <summary>Metodologias Ágeis</summary>
-
-  - Kanban
-  - Scrum
-</details>
-
-<details>
-  <summary>Ferramentas de Comunicação Online</summary>
-
-  - Microsoft Teams
-  - Google Meet
-  - Zoom
-</details>
-
-<details>
-  <summary>Ferramentas para Testes</summary>
-
-  - Robotframework
-  - Cypress
-  - Selenium (em estudo)
-  - Cucumber (em estudo, juntamente com Selenium)
-  - Postman
-  - Maestro (em estudo)
-  - K6 (em estudo)
-</details>
-
-<details>
-  <summary>Ferramentas para Análise Estática de Código</summary>
-
-  - Sonarqube
-</details>
-
-<details>
-  <summary>Ferramentas para Gestão das Atividades de Teste</summary>
-
-  - Trello
-  - Jira
-  - Asana
-</details>
-
-<details>
-  <summary>Elaboração de Documentos da Qualidade</summary>
-
-  - Plano de Testes
-  - Cenários e Casos de Teste
-  - Relatório de Bugs
-  - Resultados dos Testes
-</details>
-
-<details>
-  <summary>Versionamento de Código</summary>
-
-  - Noções básicas em comandos GIT (git add, git commit, git push, git status, git diff, git branch)
-  - Github
-  - Gitlab
-</details>
-
-<details>
-  <summary>Linguagem de Programação</summary>
-
-  - Javascript
-  - Java
-  - Python
-</details>
-
-<details>
-  <summary>Banco de Dados</summary>
-
-  - Noções básicas nos comandos SQL para geração de massas de dados para testes
-  - Uso da ferramenta DBeaver para acesso aos bancos de dados (SQL, MySQL ou Postgress)
-</details>
-
-<br>
-
+## Homologação manual sugerida
+- Verifique responsividade em desktop e mobile (layout não quebra, botões acessíveis).
+- Teste teclado e cliques para todos os botões.
+- Confirme operações básicas (soma, subtração, multiplicação, divisão) e cadeias (ex.: `2 + 3 × 4 =` mostra `20`).
+- Valide divisão por zero exibe erro e impede travamentos.
+- Assegure ausência de erros no console do navegador.
